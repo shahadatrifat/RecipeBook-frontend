@@ -1,0 +1,12 @@
+{
+  "devDependencies": {
+    "daisyui": "^5.0.46"
+  },
+  "dependencies": {
+    "@headlessui/react": "^2.2.4",
+    "firebase": "^11.10.0",
+    "framer-motion": "^12.23.3",
+    "react-hot-toast": "^2.5.2",
+    "sweetalert2": "^11.22.2"
+  }
+}
