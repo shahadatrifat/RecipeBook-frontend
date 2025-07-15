@@ -3,10 +3,8 @@ import { CiHeart } from "react-icons/ci";
 import { FcLike } from "react-icons/fc";
 import { Link } from "react-router";
 const RecipeCard = ({ recipe }) => {
-  console.log(recipe);
   // Destructure the recipe object to get the necessary properties
   const { title, image, cuisine, likes, categories } = recipe;
-  console.log(categories);
   // const [liked, setLiked] = useState(false);
   return (
     <div className="max-w-sm mx-auto bg-white/10 backdrop-blur-lg rounded-3xl shadow-lg overflow-hidden border border-white/20 transition-transform hover:scale-[1.02] duration-300">

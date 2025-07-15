@@ -95,7 +95,7 @@ const Navbar = () => {
               <div className="w-10 rounded-full  border-rounded-full  border-orange-500 border-2">
                 <Link to="/profile">
                   <img
-                    className="p-1 object-cover "
+                    className=" object-cover "
                     src={photoURL}
                     alt="User Avatar"
                   />
