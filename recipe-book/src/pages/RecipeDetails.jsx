@@ -104,17 +104,20 @@ const RecipeDetails = () => {
               <p>Prep Time: {recipeDetails?.prepTime} mins</p>
               <p>Categories: {(recipeDetails?.categories || []).join(", ")}</p>
 
-              <button
+              <div className="flex items-center mt-4 gap-1">
+                <button
                 onClick={handleLike}
-                className={`flex items-center gap-2 text-lg mt-4 ${
+                className={`flex items-center gap-2 text-lg  ${
                   likes > recipeDetails?.likes
                     ? "text-red-600"
                     : "text-gray-600 hover:text-red-500"
                 }`}
               >
                 <FaHeart size={25} />
-                {likes} people interested in this recipe
+                 
               </button>
+              <p>{likes} People interested in this recipe</p>
+              </div>
             </div>
           </div>
 

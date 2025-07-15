@@ -3,9 +3,10 @@ import { CiHeart } from "react-icons/ci";
 import { FcLike } from "react-icons/fc";
 import { Link } from "react-router";
 const RecipeCard = ({ recipe }) => {
-  // console.log(recipe);
+  console.log(recipe);
   // Destructure the recipe object to get the necessary properties
-  const { title, image, cuisine, likes } = recipe;
+  const { title, image, cuisine, likes, categories } = recipe;
+  console.log(categories);
   // const [liked, setLiked] = useState(false);
   return (
     <div className="max-w-sm mx-auto bg-white/10 backdrop-blur-lg rounded-3xl shadow-lg overflow-hidden border border-white/20 transition-transform hover:scale-[1.02] duration-300">
@@ -15,14 +16,17 @@ const RecipeCard = ({ recipe }) => {
         <p className="text-sm opacity-80">
           Cuisine: <span className="font-medium">{cuisine}</span>
         </p>
-        <div className="flex gap-2 flex-wrap">
-          <span className="px-3 py-1 bg-orange-600/80 rounded-full text-xs font-semibold">
-            Dinner
-          </span>
-          <span className="px-3 py-1 bg-orange-600/80 rounded-full text-xs font-semibold">
-            Vegan
-          </span>
-        </div>
+        <div className="flex flex-wrap gap-2">
+  {categories?.map((category, index) => (
+  <span
+    key={index}
+    className="px-3 py-1 bg-orange-600/80 rounded-full text-xs font-semibold mr-1"
+  >
+    {category}
+  </span>
+))}
+
+</div>
         <div className="flex justify-between items-center pt-2">
           <span className="text-sm flex items-center font-medium opacity-90">
             <FcLike className="mr-1" size={20} />

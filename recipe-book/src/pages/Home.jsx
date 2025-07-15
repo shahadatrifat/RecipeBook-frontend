@@ -24,7 +24,6 @@ const Home = () => {
 }, [recipesInfo]);
 
   
-  console.log(recipesInfo);
   return (
     <div className="mt-10">
       <Fade cascade damping={0.1} duration={1000}>
