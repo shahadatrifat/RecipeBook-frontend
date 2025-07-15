@@ -3,7 +3,11 @@ import { useEffect, useState } from "react";
 
 const ThemeToggle = () => {
   const [theme, setTheme] = useState("light");
-
+  if (document.documentElement.classList.contains("dark")) {
+    document.documentElement.classList.remove("dark");
+  } else {
+    document.documentElement.classList.add("dark");
+  }
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme") || "light";
     setTheme(savedTheme);
@@ -18,19 +22,22 @@ const ThemeToggle = () => {
   };
 
   return (
-    <button onClick={toggleTheme} className="btn tooltip tooltip-bottom     mr-5" data-tip="Toggle Theme">
+    <button
+      onClick={toggleTheme}
+      className="btn tooltip tooltip-bottom     mr-5"
+      data-tip="Toggle Theme"
+    >
       {theme === "dark" ? (
         <div className="flex items-center gap-2">
           {" "}
-          <Sun size={20} /> 
+          <Sun size={20} />
         </div>
       ) : (
         <div className="flex items-center gap-2">
           {" "}
-          <Moon size={20} /> 
+          <Moon size={20} />
         </div>
       )}{" "}
-      
     </button>
   );
 };

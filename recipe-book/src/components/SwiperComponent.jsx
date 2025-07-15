@@ -1,19 +1,17 @@
-
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const slides = [
   {
     id: 1,
-    image:
-      "shot-1.jpg",
+    image: "shot-1.jpg",
     title: "Explore Global Flavors",
     description:
       "Dive into delicious recipes from around the world, right from your kitchen.",
   },
   {
     id: 2,
-    image : "shoot-2.jpg",
+    image: "shoot-2.jpg",
     title: "Cook with Confidence",
     description:
       "Step-by-step instructions and tips to help you master every dish.",
@@ -24,7 +22,6 @@ const slides = [
     title: "Save Your Favorites",
     description: "Bookmark recipes you love and build your personal cookbook.",
   },
-  
 ];
 
 const SwiperComponent = () => {
@@ -62,8 +59,10 @@ const SwiperComponent = () => {
                 className="w-full h-[400px] md:h-[500px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent text-white flex flex-col justify-end p-6 md:p-10">
-                <h2 className="text-3xl md:text-5xl transition duration-300 
-                        ease-in-out animate-pulse font-bold mb-2">
+                <h2
+                  className="text-3xl md:text-5xl transition duration-300 
+                        ease-in-out animate-pulse font-bold mb-2"
+                >
                   {slide.title}
                 </h2>
                 <p className="text-sm md:text-lg text-gray-200">

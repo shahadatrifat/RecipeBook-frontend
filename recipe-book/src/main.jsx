@@ -17,6 +17,9 @@ import SignUp from './pages/SignUp.jsx';
 import AuthProvider from './context/AuthProvider.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import UpdateProfile from './pages/UpdateProfile.jsx';
+import RecipeDetails from './pages/RecipeDetails.jsx';
+import PrivateRoute from './context/PrivateRoute.jsx';
+import ErrorPage from './pages/ErrorPage.jsx';
 
 const router = createBrowserRouter([
   {
@@ -25,7 +28,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        loader:()=>fetch('http://localhost:5000/recipes'),
+        loader:()=>fetch('https://recipe-book-backend-ten.vercel.app/recipes'),
         element: <Home></Home>,
       },
       {
@@ -33,21 +36,29 @@ const router = createBrowserRouter([
         element: <About></About>,
       },
       {
-        path: "/contact",
-        element: <h1>Contact</h1>,
-      },
-      {
         path: "/all-recipes",
         
         element:<AllRecipe></AllRecipe>
       },
       {
+        path:"/recipes/:id",
+        
+        loader:({params})=>fetch(`https://recipe-book-backend-ten.vercel.app/recipes/${params.id}`),
+        element:<PrivateRoute>
+          <RecipeDetails></RecipeDetails>
+        </PrivateRoute>
+      },
+      {
         path: "/my-recipes",
-        element:<MyRecipe></MyRecipe>
+        element:<PrivateRoute>
+          <MyRecipe></MyRecipe>
+        </PrivateRoute>
       },
       {
         path: "/add-recipe",
-        element:<AddRecipe></AddRecipe>
+        element:<PrivateRoute>
+          <AddRecipe></AddRecipe>
+        </PrivateRoute>
       },
       {
         path: "/login",
@@ -59,12 +70,21 @@ const router = createBrowserRouter([
       },
       {
         path:"/profile",
-        element:<ProfilePage></ProfilePage>
+        element:<PrivateRoute>
+          <ProfilePage></ProfilePage>
+        </PrivateRoute>
       },
       {
         path:"/update-profile",
-        element:<UpdateProfile></UpdateProfile>
+        element:<PrivateRoute>
+          <UpdateProfile></UpdateProfile>
+        </PrivateRoute>
+      },
+      {
+        path:"/*",
+        element:<ErrorPage></ErrorPage>
       }
+     
     ],
   },
   
